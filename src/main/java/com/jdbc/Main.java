@@ -17,8 +17,9 @@ public class Main {
 
         // Create repository object
         StudentRepository repository = new StudentRepository();
-
+           
         // Insert student into database
         repository.addStudent(student);
+        // Retrieve all students
     }
 }

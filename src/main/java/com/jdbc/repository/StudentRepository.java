@@ -35,7 +35,7 @@ public class StudentRepository {
             }
 
         } catch (SQLException exception) {
-            System.out.println("Error while inserting student!");
+            System.out.println("Error while inserting student !");
             exception.printStackTrace();
         }
     }
