@@ -82,5 +82,68 @@ public void getAllStudents() {
         System.out.println("Error retrieving students!");
         exception.printStackTrace();
     }
+ }
+
+ private static final String UPDATE_STUDENT =
+        "UPDATE students SET age = ?, course = ? WHERE id = ?";
+        // UPDATE operation: Update student details using student ID
+public void updateStudent(int id, int age, String course) {
+
+    try (Connection connection = DBConnection.getConnection();
+         PreparedStatement preparedStatement =
+                 connection.prepareStatement(UPDATE_STUDENT)) {
+
+        // Set the first ? value (new age)
+        preparedStatement.setInt(1, age);
+
+        // Set the second ? value (new course)
+        preparedStatement.setString(2, course);
+
+        // Set the third ? value (student ID)
+        preparedStatement.setInt(3, id);
+
+        // Execute UPDATE query
+        int rowsUpdated = preparedStatement.executeUpdate();
+
+        if (rowsUpdated > 0) {
+            System.out.println("Student updated successfully!");
+        } else {
+            System.out.println("Student ID not found!");
+        }
+
+    } catch (SQLException exception) {
+        System.out.println("Error while updating student!");
+        exception.printStackTrace();
+    }
+}
+
+// SQL query for deleting a student using ID
+private static final String DELETE_STUDENT =
+        "DELETE FROM students WHERE id = ?";
+
+        // DELETE operation: Delete student using student ID
+public void deleteStudent(int id) {
+
+    try (Connection connection = DBConnection.getConnection();
+         PreparedStatement preparedStatement =
+                 connection.prepareStatement(DELETE_STUDENT)) {
+
+        // Set student ID in the SQL query
+        preparedStatement.setInt(1, id);
+
+        // Execute DELETE query
+        int rowsDeleted = preparedStatement.executeUpdate();
+
+        // Check whether a record was deleted
+        if (rowsDeleted > 0) {
+            System.out.println("Student deleted successfully!");
+        } else {
+            System.out.println("Student ID not found!");
+        }
+
+    } catch (SQLException exception) {
+        System.out.println("Error while deleting student!");
+        exception.printStackTrace();
+    }
 }
 }

@@ -9,10 +9,10 @@ public class Main {
 
         // Create Student object
         Student student = new Student(
-                "Rutuja",
-                "rutujarite@gmail.com",
-                24,
-                "Java Backend"
+                "gita",
+                "gita@gmail.com",
+                28,
+                "Frontend Developer"
         );
 
         // Create repository object
@@ -28,5 +28,11 @@ public class Main {
 
         // Retrieve all students from PostgreSQL
         repository.getAllStudents();
+
+                // Update student whose ID is 3
+        repository.updateStudent(9, 30, "Spring Boot-1");
+
+
+        repository.deleteStudent(8);
     }
 }
