@@ -1,0 +1,783 @@
+# JDBC Interview Preparation – Theory Questions & Answers
+**Goal: Connect Java Applications to Databases**
+
+Here are important JDBC interview questions with answers in simple English. These are suitable for Java Backend Developer / Java Fresher interviews.
+
+I have arranged them topic-wise, starting from basic to intermediate level.
+
+---
+
+# 1. JDBC Architecture
+
+### Q1. What is JDBC?
+**Answer:**
+
+JDBC stands for Java Database Connectivity.
+
+It is a Java API that allows Java applications to communicate with databases such as MySQL, PostgreSQL and Oracle.
+
+Using JDBC, we can:
+- Establish a database connection.
+- Execute SQL queries.
+- Insert, update and delete records.
+- Retrieve data from databases.
+- Manage database transactions.
+
+### Q2. Explain JDBC Architecture.
+
+**Answer:**
+
+JDBC architecture defines how a Java application communicates with a database.
+
+It consists of the following components:
+
+1. Java Application – Sends database requests.
+2. JDBC API – Provides interfaces and classes to interact with databases.
+3. JDBC Driver – Converts JDBC calls into database-specific communication.
+4. Database – Executes SQL queries and returns results.
+
+**Flow:**
+
+```text
+Java Application
+       |
+       v
+    JDBC API
+       |
+       v
+   JDBC Driver
+       |
+       v
+     Database
+       |
+       v
+   Query Result
+```
+
+### Q3. What are the main components of JDBC?
+
+**Answer:**
+
+The main JDBC components are:
+
+- DriverManager
+- Connection
+- Statement
+- PreparedStatement
+- CallableStatement
+- ResultSet
+- SQLException
+
+### Q4. What are the advantages of JDBC?
+
+**Answer:**
+
+1. Database connectivity.
+2. Supports CRUD operations.
+3. Supports transaction management.
+4. Supports batch processing.
+5. Provides database independence through JDBC APIs.
+6. Supports multiple database vendors through drivers.
+
+---
+
+# 2. JDBC Drivers
+
+### Q5. What is a JDBC Driver?
+
+**Answer:**
+
+A JDBC Driver is a software component that allows a Java application to communicate with a specific database.
+
+It translates JDBC API calls into database-specific communication.
+
+### Q6. What are the four types of JDBC Drivers?
+
+**Answer:**
+
+There are four types of JDBC drivers.
+
+| Type | Name | Explanation |
+|---|---|---|
+| Type 1 | JDBC-ODBC Bridge | Converts JDBC calls into ODBC calls. |
+| Type 2 | Native API Driver | Uses database-specific native libraries. |
+| Type 3 | Network Protocol Driver | Sends JDBC requests through middleware. |
+| Type 4 | Thin Driver | Directly communicates with the database using its protocol. |
+
+**Important interview point:**
+
+Type 4 Driver is commonly used because it is written in Java and communicates directly with the database.
+
+### Q7. Why do we use a JDBC Driver?
+
+**Answer:**
+
+Without a JDBC driver, a Java application cannot directly communicate with a particular database using JDBC.
+
+The driver acts as a bridge between Java and the database.
+
+---
+
+# 3. Connection Interface
+
+### Q8. What is the Connection interface in JDBC?
+
+**Answer:**
+
+Connection is an interface in JDBC that represents an active connection between a Java application and a database.
+
+It provides methods to:
+- Create SQL statements.
+- Manage transactions.
+- Commit changes.
+- Rollback transactions.
+- Close database connections.
+
+### Q9. How do you establish a database connection in Java?
+
+**Answer:**
+
+We use the `DriverManager.getConnection()` method to establish a database connection.
+
+Example:
+
+```java
+import java.sql.Connection;
+import java.sql.DriverManager;
+
+public class DatabaseConnection {
+
+    public static void main(String[] args) throws Exception {
+
+        String url = "jdbc:mysql://localhost:3306/student_db";
+        String username = "root";
+        String password = "root";
+
+        Connection connection =
+            DriverManager.getConnection(url, username, password);
+
+        System.out.println("Database Connected Successfully!");
+
+        connection.close();
+    }
+}
+```
+
+### Q10. Why should we close a database connection?
+
+**Answer:**
+
+We should close a database connection to release database resources.
+
+If we do not close connections:
+- Database resources may be wasted.
+- Connection leaks can occur.
+- The application may run out of available connections.
+
+### Q11. What is the difference between Connection and DriverManager?
+
+| DriverManager | Connection |
+|---|---|
+| A JDBC class. | A JDBC interface. |
+| Establishes database connections. | Represents an established connection. |
+| Provides `getConnection()`. | Provides `commit()`, `rollback()` and `close()`. |
+
+---
+
+# 4. DriverManager
+
+### Q12. What is DriverManager in JDBC?
+
+**Answer:**
+
+DriverManager is a class in the `java.sql` package.
+
+It manages JDBC drivers and establishes connections between Java applications and databases.
+
+### Q13. What is the use of `getConnection()`?
+
+**Answer:**
+
+The `getConnection()` method is used to establish a connection with a database.
+
+It accepts:
+1. Database URL.
+2. Username.
+3. Password.
+
+Example:
+
+```java
+Connection con = DriverManager.getConnection(
+    "jdbc:mysql://localhost:3306/student_db",
+    "root",
+    "root"
+);
+```
+
+### Q14. Is it necessary to load the JDBC driver manually?
+
+**Answer:**
+
+No, not always.
+
+Modern JDBC drivers are automatically registered using the Service Provider mechanism.
+
+However, we can manually load a driver using:
+
+```java
+Class.forName("com.mysql.cj.jdbc.Driver");
+```
+
+This is generally unnecessary with modern JDBC drivers.
+
+---
+
+# 5. Statement
+
+### Q15. What is Statement in JDBC?
+
+**Answer:**
+
+Statement is an interface in JDBC used to execute static SQL queries against a database.
+
+Example:
+
+```java
+Statement stmt = con.createStatement();
+
+stmt.executeUpdate(
+    "INSERT INTO students VALUES (1, 'Rutuja', 22)"
+);
+```
+
+### Q16. What are the methods of Statement?
+
+**Answer:**
+
+Important methods:
+
+| Method | Purpose |
+|---|---|
+| executeQuery() | Executes SELECT queries. |
+| executeUpdate() | Executes INSERT, UPDATE and DELETE queries. |
+| execute() | Executes different types of SQL statements. |
+| close() | Closes the statement. |
+
+### Q17. What is the limitation of Statement?
+
+**Answer:**
+
+Statement has some limitations:
+
+1. SQL queries are vulnerable to SQL injection when user input is concatenated.
+2. Queries are not parameterized.
+3. Repeated query execution may require repeated SQL parsing and compilation by the database.
+
+---
+
+# 6. PreparedStatement
+
+### Q18. What is PreparedStatement?
+
+**Answer:**
+
+PreparedStatement is an interface in JDBC used to execute parameterized SQL queries.
+
+It allows us to set values dynamically using placeholders (`?`).
+
+Example:
+
+```java
+String sql = "INSERT INTO students(name, age) VALUES (?, ?)";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+pstmt.setString(1, "Rutuja");
+pstmt.setInt(2, 22);
+
+pstmt.executeUpdate();
+```
+
+### Q19. What are the advantages of PreparedStatement?
+
+**Answer:**
+
+1. Prevents SQL injection when used correctly.
+2. Supports parameterized queries.
+3. Improves code readability.
+4. Useful for executing the same SQL statement with different values.
+5. Can improve performance when statements are reused.
+
+### Q20. Difference between Statement and PreparedStatement?
+
+| Statement | PreparedStatement |
+|---|---|
+| Used for static SQL queries. | Used for parameterized SQL queries. |
+| Does not support `?` placeholders. | Supports `?` placeholders. |
+| User input concatenation can cause SQL injection. | Helps prevent SQL injection. |
+| SQL is supplied during execution. | SQL is supplied when creating the statement. |
+| Suitable for simple, one-time queries. | Suitable for repeated and parameterized queries. |
+
+### Q21. How does PreparedStatement prevent SQL Injection?
+
+**Answer:**
+
+PreparedStatement separates SQL query structure from user input.
+
+User-provided values are treated as data instead of executable SQL code.
+
+For example:
+
+```java
+String sql = "SELECT * FROM students WHERE email = ?";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+pstmt.setString(1, userEmail);
+```
+
+Even if the user enters SQL code, it is treated as a parameter value rather than part of the SQL query.
+
+---
+
+# 7. ResultSet
+
+### Q22. What is ResultSet in JDBC?
+
+**Answer:**
+
+ResultSet is an interface in JDBC that stores the data returned by a SELECT query.
+
+It allows us to retrieve database records row by row.
+
+Example:
+
+```java
+String sql = "SELECT * FROM students";
+
+Statement stmt = con.createStatement();
+
+ResultSet rs = stmt.executeQuery(sql);
+
+while (rs.next()) {
+
+    int id = rs.getInt("id");
+    String name = rs.getString("name");
+
+    System.out.println(id + " " + name);
+}
+```
+
+### Q23. What is the use of `next()` in ResultSet?
+
+**Answer:**
+
+The `next()` method moves the ResultSet cursor to the next row.
+
+It returns:
+- `true` if another row exists.
+- `false` if no more rows exist.
+
+Initially, the cursor is positioned before the first row.
+
+### Q24. What are the different methods used to retrieve data from ResultSet?
+
+**Answer:**
+
+| Method | Purpose |
+|---|---|
+| getInt() | Retrieves integer values. |
+| getString() | Retrieves string values. |
+| getDouble() | Retrieves double values. |
+| getFloat() | Retrieves float values. |
+| getDate() | Retrieves date values. |
+| getBoolean() | Retrieves boolean values. |
+
+### Q25. What is the difference between executeQuery() and executeUpdate()?
+
+**Answer:**
+
+| executeQuery() | executeUpdate() |
+|---|---|
+| Used mainly for SELECT queries. | Used for INSERT, UPDATE and DELETE. |
+| Returns ResultSet. | Returns an integer. |
+| Retrieves records. | Returns the number of affected rows. |
+
+---
+
+# 8. CRUD Operations
+
+### Q26. What is CRUD in JDBC?
+
+**Answer:**
+
+CRUD stands for:
+
+- Create – Insert new records.
+- Read – Retrieve existing records.
+- Update – Modify existing records.
+- Delete – Remove records.
+
+These operations are used to perform basic database operations.
+
+### Q27. How do you perform INSERT using JDBC?
+
+**Answer:**
+
+We use PreparedStatement and executeUpdate().
+
+```java
+String sql = "INSERT INTO students(name, age) VALUES (?, ?)";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+pstmt.setString(1, "Rutuja");
+pstmt.setInt(2, 22);
+
+int rows = pstmt.executeUpdate();
+
+System.out.println(rows + " record inserted");
+```
+
+### Q28. How do you perform SELECT using JDBC?
+
+**Answer:**
+
+We use executeQuery() to retrieve records.
+
+```java
+String sql = "SELECT * FROM students";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+ResultSet rs = pstmt.executeQuery();
+
+while (rs.next()) {
+    System.out.println(rs.getString("name"));
+}
+```
+
+### Q29. How do you perform UPDATE using JDBC?
+
+**Answer:**
+
+```java
+String sql = "UPDATE students SET age = ? WHERE id = ?";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+pstmt.setInt(1, 23);
+pstmt.setInt(2, 1);
+
+int rows = pstmt.executeUpdate();
+```
+
+### Q30. How do you perform DELETE using JDBC?
+
+**Answer:**
+
+```java
+String sql = "DELETE FROM students WHERE id = ?";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+pstmt.setInt(1, 1);
+
+int rows = pstmt.executeUpdate();
+```
+
+---
+
+# 9. Batch Processing
+
+### Q31. What is Batch Processing in JDBC?
+
+**Answer:**
+
+Batch processing allows us to execute multiple SQL statements together instead of executing each statement individually.
+
+It improves performance when inserting, updating or deleting multiple records.
+
+### Q32. Which methods are used in JDBC Batch Processing?
+
+**Answer:**
+
+Three important methods are:
+
+1. `addBatch()` – Adds SQL statements or parameter sets to a batch.
+2. `executeBatch()` – Executes all batched commands.
+3. `clearBatch()` – Removes commands from the batch.
+
+### Q33. Explain Batch Processing with an example.
+
+**Answer:**
+
+```java
+String sql = "INSERT INTO students(name, age) VALUES (?, ?)";
+
+PreparedStatement pstmt = con.prepareStatement(sql);
+
+pstmt.setString(1, "Rutuja");
+pstmt.setInt(2, 22);
+pstmt.addBatch();
+
+pstmt.setString(1, "Priya");
+pstmt.setInt(2, 23);
+pstmt.addBatch();
+
+int[] results = pstmt.executeBatch();
+
+System.out.println("Batch executed successfully");
+```
+
+### Q34. What are the advantages of Batch Processing?
+
+**Answer:**
+
+1. Reduces database communication overhead.
+2. Improves performance for bulk operations.
+3. Reduces the number of individual execution calls.
+4. Useful for importing large amounts of data.
+
+---
+
+# 10. Transactions
+
+### Q35. What is a Transaction in JDBC?
+
+**Answer:**
+
+A transaction is a group of database operations treated as a single logical unit.
+
+Either all operations are successfully completed or changes are rolled back.
+
+Example: Bank money transfer.
+
+- Deduct ₹1,000 from Account A.
+- Add ₹1,000 to Account B.
+
+Both operations should succeed together.
+
+### Q36. What is ACID in database transactions?
+
+**Answer:**
+
+ACID represents four important properties of database transactions.
+
+| Property | Meaning |
+|---|---|
+| Atomicity | All operations succeed or none succeed. |
+| Consistency | Database remains in a valid state. |
+| Isolation | Concurrent transactions do not interfere incorrectly. |
+| Durability | Committed changes remain saved. |
+
+### Q37. What is commit() in JDBC?
+
+**Answer:**
+
+The `commit()` method permanently saves the changes made during a transaction.
+
+```java
+con.commit();
+```
+
+### Q38. What is rollback() in JDBC?
+
+**Answer:**
+
+The `rollback()` method cancels changes made during the current transaction since the last commit or savepoint.
+
+```java
+con.rollback();
+```
+
+### Q39. What is Auto-Commit in JDBC?
+
+**Answer:**
+
+Auto-Commit is a feature in JDBC where each SQL statement is automatically committed after execution.
+
+By default, auto-commit is enabled.
+
+We can disable it using:
+
+```java
+con.setAutoCommit(false);
+```
+
+### Q40. Explain Transaction Management with an example.
+
+**Answer:**
+
+```java
+try {
+
+    con.setAutoCommit(false);
+
+    // First operation
+    PreparedStatement ps1 = con.prepareStatement(
+        "UPDATE accounts SET balance = balance - 1000 WHERE id = 1"
+    );
+
+    ps1.executeUpdate();
+
+    // Second operation
+    PreparedStatement ps2 = con.prepareStatement(
+        "UPDATE accounts SET balance = balance + 1000 WHERE id = 2"
+    );
+
+    ps2.executeUpdate();
+
+    con.commit();
+
+    System.out.println("Transaction Successful");
+
+} catch (Exception e) {
+
+    con.rollback();
+
+    System.out.println("Transaction Failed");
+
+}
+```
+
+**Interview explanation:**
+
+If both operations succeed, we call commit(). If any operation fails, we call rollback() to cancel the changes.
+
+---
+
+# 11. Connection Pooling
+
+### Q41. What is Connection Pooling?
+
+**Answer:**
+
+Connection pooling is a technique that maintains a collection of reusable database connections.
+
+Instead of creating a new connection for every database request, the application reuses existing connections.
+
+### Q42. Why do we need Connection Pooling?
+
+**Answer:**
+
+Creating a new database connection repeatedly is an expensive operation.
+
+Connection pooling helps to:
+
+1. Improve application performance.
+2. Reduce connection creation overhead.
+3. Reuse existing connections.
+4. Manage database connections efficiently.
+5. Handle multiple user requests.
+
+### Q43. What is HikariCP?
+
+**Answer:**
+
+HikariCP is a lightweight and high-performance JDBC connection pooling library.
+
+It is commonly used in Spring Boot applications as the default connection pool when JDBC or JPA starters are used.
+
+### Q44. Difference between JDBC Connection and Connection Pooling?
+
+| JDBC Connection | Connection Pooling |
+|---|---|
+| Creates a database connection. | Maintains reusable connections. |
+| Connection creation can be expensive. | Reduces repeated connection creation. |
+| Application manages connection lifecycle. | Pool manages connection allocation and reuse. |
+| Suitable for basic applications. | Suitable for production applications. |
+
+---
+
+# 12. Important Scenario-Based Interview Questions
+
+These questions are particularly important for Java Backend Developer interviews.
+
+### Q45. What happens if we don't close the database connection?
+
+**Answer:**
+
+It can cause a connection leak. Eventually, the database may run out of available connections, and new requests may fail.
+
+### Q46. What happens if we execute SELECT using executeUpdate()?
+
+**Answer:**
+
+Generally, a SQLException occurs because executeUpdate() is intended for statements that do not return a ResultSet.
+
+### Q47. Can PreparedStatement execute SELECT queries?
+
+**Answer:**
+
+Yes. PreparedStatement supports SELECT queries using executeQuery().
+
+### Q48. Can we use Statement for INSERT operations?
+
+**Answer:**
+
+Yes. Statement supports INSERT operations using executeUpdate(). However, PreparedStatement is preferred when handling dynamic user input.
+
+### Q49. What is SQL Injection?
+
+**Answer:**
+
+SQL Injection is a security vulnerability where an attacker manipulates SQL queries by providing malicious input.
+
+It can be prevented by using PreparedStatement with parameterized queries.
+
+### Q50. What is SQLException?
+
+**Answer:**
+
+SQLException is an exception in JDBC that provides information about database access errors.
+
+It may occur because of:
+- Invalid SQL queries.
+- Database connection failures.
+- Incorrect database credentials.
+- Constraint violations.
+- Database operation failures.
+
+---
+
+# Most Important Questions – Revision Priority
+
+For fresher Java Backend interviews, prioritize these:
+
+| Priority | Question | Topic |
+|---|---|---|
+| ⭐⭐⭐ | What is JDBC? | Architecture |
+| ⭐⭐⭐ | Explain JDBC Architecture. | Architecture |
+| ⭐⭐⭐ | Types of JDBC Drivers. | Drivers |
+| ⭐⭐⭐ | What is Connection? | Connection |
+| ⭐⭐⭐ | What is DriverManager? | DriverManager |
+| ⭐⭐⭐ | Statement vs PreparedStatement. | Statements |
+| ⭐⭐⭐ | What is ResultSet? | ResultSet |
+| ⭐⭐⭐ | executeQuery() vs executeUpdate(). | CRUD |
+| ⭐⭐⭐ | How to prevent SQL Injection? | Security |
+| ⭐⭐⭐ | What is Batch Processing? | Batch |
+| ⭐⭐⭐ | What is Transaction Management? | Transactions |
+| ⭐⭐⭐ | Explain ACID properties. | Transactions |
+| ⭐⭐⭐ | commit() vs rollback(). | Transactions |
+| ⭐⭐⭐ | What is Connection Pooling? | Pooling |
+| ⭐⭐ | What is HikariCP? | Pooling |
+| ⭐⭐ | What is Auto-Commit? | Transactions |
+| ⭐⭐ | Why close a connection? | Connection |
+
+## Your JDBC preparation status
+
+Based on the four CRUD operations you have already practised in your JDBC project, your next learning priorities should be:
+
+1. JDBC Architecture – Theory
+2. JDBC Drivers – Theory
+3. Statement vs PreparedStatement – Theory
+4. ResultSet – Theory
+5. Batch Processing – Practical + Theory
+6. Transaction Management – Practical + Theory
+7. Connection Pooling – Practical + Theory
+
+**My recommendation:** Don't just memorize these answers. Understand the concept and practise explaining each answer in 30–60 seconds.
+
+Next, we can conduct a Java JDBC mock interview with one question at a time. I'll evaluate your answer, correct mistakes and give you an interview-ready answer.

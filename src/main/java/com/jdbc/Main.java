@@ -19,7 +19,7 @@ public class Main {
         StudentRepository repository = new StudentRepository();
 
         // Insert student into database
-        repository.addStudent(student);
+       // repository.addStudent(student);
         // Retrieve all students
 
 
@@ -27,12 +27,12 @@ public class Main {
         // Create repository object
 
         // Retrieve all students from PostgreSQL
-        repository.getAllStudents();
+        //repository.getAllStudents();
 
                 // Update student whose ID is 3
-        repository.updateStudent(9, 30, "Spring Boot-1");
+       // repository.updateStudent(9, 30, "Spring Boot-1");
 
 
-        repository.deleteStudent(8);
+        repository.deleteStudent(9);
     }
 }
