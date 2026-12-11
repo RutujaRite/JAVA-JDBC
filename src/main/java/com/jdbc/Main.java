@@ -30,9 +30,10 @@ public class Main {
         //repository.getAllStudents();
 
                 // Update student whose ID is 3
-       // repository.updateStudent(9, 30, "Spring Boot-1");
+        repository.updateStudent(15, 30, "Spring Boot-1");
+        repository.updateStudent(16, 30, "Spring Boot-1");
+        repository.updateStudent(17, 30, "Spring Boot-1");
 
-
-        repository.deleteStudent(9);
+        //repository.deleteStudent(9);
     }
 }
