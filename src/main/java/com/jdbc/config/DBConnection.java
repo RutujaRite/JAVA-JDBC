@@ -17,27 +17,16 @@ public class DBConnection {
     private static final String PASSWORD = "system123";
 
     // Method to establish database connection
-    public static Connection getConnection() {
+    public static Connection getConnection() throws SQLException {
 
-        try {
+        Connection connection = DriverManager.getConnection(
+                URL,
+                USER,
+                PASSWORD
+        );
 
-            Connection connection = DriverManager.getConnection(
-                    URL,
-                    USER,
-                    PASSWORD
-            );
+        System.out.println("Database connected successfully!");
 
-            System.out.println("Database connected successfully!");
-
-            return connection;
-
-        } catch (SQLException exception) {
-
-            System.out.println("Database connection failed!");
-
-            exception.printStackTrace();
-
-            return null;
-        }
+        return connection;
     }
 }

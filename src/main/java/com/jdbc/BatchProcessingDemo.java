@@ -53,7 +53,7 @@ public class BatchProcessingDemo {
 
             // Student 1
             pstmt.setString(1, "Rutuja");
-            pstmt.setString(2, "rutujarite4011@gmail.com");
+            pstmt.setString(2, "rutujarite40111@gmail.com");
                         pstmt.setString(3, "Data Scitentist");
 
             pstmt.setInt(3, 22);
@@ -63,7 +63,7 @@ public class BatchProcessingDemo {
 
             // Student 2
             pstmt.setString(1, "Priya");
-            pstmt.setString(2, "priyajamdar@gmail.com");
+            pstmt.setString(2, "priyajamda11r@gmail.com");
                         pstmt.setString(3, "Python Developer");
 
             pstmt.setInt(3, 23);
@@ -73,7 +73,7 @@ public class BatchProcessingDemo {
 
             // Student 3
             pstmt.setString(1, "Akshay");
-            pstmt.setString(2, "akshaygaikwad@gmail.com");
+            pstmt.setString(2, "akshaygaikwad111@gmail.com");
             pstmt.setString(3, "Data Scitentist");
 
             pstmt.setInt(3, 24);
