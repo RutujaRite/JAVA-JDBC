@@ -1,7 +1,6 @@
+com/jdbc/repository/StudentRepository.class
 com/jdbc/model/Student.class
 com/jdbc/BatchProcessingDemo.class
-com/jdbc/repository/StudentRepository.class
-com/jdbc/util/DBConnection.class
 com/jdbc/Main.class
 com/jdbc/service/StudentService.class
 com/jdbc/config/DBConnection.class
